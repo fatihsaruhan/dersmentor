@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Soru Çözümü · Quiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6fc;--fg:#17203a;--mut:#626d88;--card:#fff;--bd:#e2e7f3;--pri:#6366f1;--sh:0 12px 32px rgba(40,50,110,.10);font-size:16px;box-sizing:border-box}
+:root[data-theme=dark]{--bg:#0d1122;--fg:#eef1fb;--mut:#a3adc9;--card:#161b35;--bd:#283058;--sh:0 12px 32px rgba(0,0,0,.45)}
+:root.tahta{font-size:21px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden;position:relative}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.26}
+body::before{background:#6366f1;top:-18vmax;left:-14vmax}body::after{background:#ec4899;bottom:-20vmax;right:-14vmax}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(9px + env(safe-area-inset-top)) clamp(10px,3vw,28px) 9px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav b{flex:1;text-align:center;font-size:1.1rem}
+button,input,select,.bk{font:inherit;font-weight:600;padding:9px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none}
+input,select{font-weight:500;cursor:text;width:100%}
+main{max-width:900px;margin:auto;padding:clamp(12px,3vw,26px)}
+h2{margin:0 0 6px;font-size:clamp(1.3rem,3.6vw,2rem)}p{color:var(--mut);margin:0 0 12px}
+.hero{text-align:center;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.cd{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:22px;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);text-align:center;cursor:pointer;color:var(--fg);animation:up .4s both}
+.cd:hover{transform:translateY(-3px)}.cd .e{font-size:2.2rem}.cd small{color:var(--mut)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.go{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;border:0;padding:12px 22px;font-size:1.05rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1;min-width:120px}
+.bar{height:10px;border-radius:9px;background:var(--bd);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);transition:width .15s linear}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:clamp(14px,3vw,26px);box-shadow:var(--sh);margin-bottom:12px;font-size:clamp(1.1rem,3vw,1.6rem);font-weight:700;line-height:1.35}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.o{display:flex;gap:10px;align-items:center;text-align:left;padding:14px;border-radius:18px;border:2px solid transparent;color:#fff;font-size:clamp(1rem,2.6vw,1.3rem);min-height:64px}
+.o b{background:rgba(255,255,255,.28);border-radius:10px;padding:2px 10px}
+.o0{background:#ef4444}.o1{background:#3b82f6}.o2{background:#f59e0b}.o3{background:#22c55e}
+.o.ok{outline:4px solid #16a34a;box-shadow:0 0 0 4px #bbf7d0}.o.no{opacity:.4}.o.sel{outline:4px solid #fff}
+.pin{font-size:clamp(3rem,14vw,7rem);font-weight:900;letter-spacing:.12em;text-align:center;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.chip{padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-weight:600;animation:up .3s both}
+.lb{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;box-shadow:var(--sh)}.lb div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)}.lb div:last-child{border:0}
+.big{font-size:clamp(2rem,8vw,4rem);text-align:center;margin:8px 0}.exp{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--pri);border-radius:14px;padding:10px 14px;margin:10px 0}
+.rv{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin:8px 0}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.nav .t{display:none}}
+</style></head><body>
+<header class="nav"><a class="bk" id="hm" href="index.html" title="Ana sayfa">⌂</a><b id="tt">🎯 Soru Çözümü</b><button id="th" title="Tema">🌓</button><button id="tb" title="Tahta modu">🖥</button></header>
+<main id="app"></main>
+<script>
+// ===== AYARLAR =====
+const API = "";   // Apps Script web uygulaması adresi (quiz_backend.gs). Boşsa yalnızca örnek sorularla bireysel quiz çalışır.
+const BLOK = ["Friendship","Teen Life","In the Kitchen","On the Phone","The Internet","Adventures","Tourism","Chores","Science","Natural Forces","Genel Tekrar"];
+const EMO = ["🤝","🎧","🍳","📱","🌐","🧭","🧳","🧹","🔬","🌪️","🏆"];
+const ORNEK = [
+{ q: "She is my best ______. We have known each other for years.", o: ["friend", "enemy", "teacher", "neighbour"], c: 0, e: "“Best friend” = en iyi arkadaş." },
+{ q: "Which word means “güvenilir”?", o: ["selfish", "reliable", "lazy", "rude"], c: 1, e: "reliable = güvenilir." },
+{ q: "He never tells lies. He is very ______.", o: ["honest", "angry", "hungry", "tired"], c: 0, e: "honest = dürüst." },
+{ q: "A good friend ______ you when you are sad.", o: ["ignores", "laughs at", "supports", "leaves"], c: 2, e: "support = destek olmak." },
+{ q: "Which sentence is correct?", o: ["She don't like sharing.", "She doesn't like sharing.", "She not like sharing.", "She isn't like sharing."], c: 1, e: "3. tekil kişide olumsuz: doesn't + fiil." }];
+const $ = id => document.getElementById(id), LS = { g: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, s: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const root = document.documentElement, app = $("app");
+root.dataset.theme = LS.g("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+if (LS.g("tahta") === "1") root.classList.add("tahta");
+$("th").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; LS.s("tema", root.dataset.theme); };
+$("tb").onclick = () => { root.classList.toggle("tahta"); LS.s("tahta", root.classList.contains("tahta") ? "1" : "0"); };
+const view = h => { app.innerHTML = h; scrollTo(0, 0); }, S = {};
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+async function api(p) { if (!API) throw new Error("API tanımlı değil"); const r = await fetch(API + "?" + new URLSearchParams(p), { cache: "no-store" }); const d = await r.json(); if (d.hata) throw new Error(d.hata); return d; }
+const stop = () => { clearInterval(S.iv); clearInterval(S.tm); };
+const toastE = e => alert("Hata: " + e.message);
+// ===== ANA EKRAN =====
+function home() {
+  stop(); $("tt").textContent = "🎯 Soru Çözümü";
+  view(`<div class="hero"><h2>Bugün nasıl çözüyoruz?</h2><p>8. Sınıf İngilizce · Tek başına ya da sınıfça</p></div>
+<div class="grid"><div class="cd" data-m="solo"><div class="e">🧑‍🎓</div><b>Bireysel Quiz</b><small>Kendini dene, puanını gör</small></div>
+<div class="cd" data-m="ogr"><div class="e">👩‍🏫</div><b>Sınıf Quizi Başlat</b><small>Öğretmen: PIN oluştur</small></div>
+<div class="cd" data-m="kat"><div class="e">🔢</div><b>Sınıfa Katıl</b><small>PIN ile giriş yap</small></div></div>
+<p style="text-align:center;margin-top:16px">${API ? "✔ Sorular E-Tablo'dan geliyor" : "Örnek mod: E-Tablo bağlı değil (yalnızca bireysel, 5 örnek soru)"}</p>`);
+}
+app.addEventListener("click", e => { const c = e.target.closest("[data-m]"); if (!c) return; const m = c.dataset.m; if (m === "kat") join(); else pick(m); });
+// ===== BLOK SEÇİMİ =====
+async function pick(mode) {
+  let bl = BLOK.map((a, i) => ({ no: i + 1, ad: a, n: "?" }));
+  if (API) { try { bl = (await api({ a: "bloklar" })).map(b => ({ ...b, ad: b.ad })); } catch (e) { toastE(e); } }
+  else bl = bl.map((b, i) => ({ ...b, n: i ? 0 : ORNEK.length }));
+  if (mode === "ogr" && !API) { alert("Sınıf quizi için E-Tablo bağlantısı (API) gerekir. Kurulum notlarına bakın."); return; }
+  $("tt").textContent = mode === "solo" ? "Bireysel Quiz" : "Sınıf Quizi";
+  view(`<div class="hero"><h2>Blok seç</h2></div><div class="row"><label>Soru sayısı<select id="ns"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label>Süre (sn)<select id="sr"><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option></select></label></div>
+<div class="grid">${bl.map(b => `<div class="cd" data-b="${b.no}" style="animation-delay:${b.no * .03}s"><div class="e">${EMO[b.no - 1]}</div><b>${b.no}. ${esc(b.ad)}</b><small>${b.n} soru</small></div>`).join("")}</div>`);
+  app.querySelectorAll("[data-b]").forEach(c => c.onclick = () => { const b = +c.dataset.b, n = +$("ns").value, t = +$("sr").value; mode === "solo" ? solo(b, n, t, bl[b - 1].ad) : teach(b, n, t, bl[b - 1].ad); });
+}
+// ===== BİREYSEL QUIZ =====
+async function solo(b, n, t, ad) {
+  let qs = ORNEK;
+  if (API) { try { qs = (await api({ a: "sorular", blok: b })).s; } catch (e) { return toastE(e); } }
+  qs = shuf(qs).slice(0, n).map(q => { const idx = shuf([0, 1, 2, 3]); return { q: q.q, o: idx.map(i => q.o[i]), c: idx.indexOf(q.c), e: q.e || "" }; });
+  if (!qs.length) { alert("Bu blokta henüz soru yok."); return home(); }
+  Object.assign(S, { qs, i: 0, p: 0, d: 0, y: 0, b: 0, ser: 0, en: 0, t, blok: b, bad: ad, yan: [], t0: Date.now() });
+  soruSolo();
+}
+function soruSolo() {
+  stop(); const q = S.qs[S.i]; S.rem = S.t; S.cev = false;
+  view(`<div class="bar"><i style="width:${S.i / S.qs.length * 100}%;background:var(--pri)"></i></div><p>Soru ${S.i + 1}/${S.qs.length} · Puan <b>${S.p}</b> ${S.ser > 1 ? "· 🔥 " + S.ser + " seri" : ""}</p>
+<div class="bar"><i id="tk" style="width:100%"></i></div><div class="q">${esc(q.q)}</div>
+<div class="opts">${q.o.map((o, i) => `<button class="o o${i}" data-k="${i}"><b>${"ABCD"[i]}</b> ${esc(o)}</button>`).join("")}</div><div id="fb"></div>`);
+  app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => cevSolo(+b.dataset.k));
+  S.tm = setInterval(() => { S.rem -= .1; $("tk").style.width = Math.max(0, S.rem / S.t * 100) + "%"; if (S.rem <= 0) cevSolo(-1); }, 100);
+}
+function cevSolo(k) {
+  if (S.cev) return; S.cev = true; clearInterval(S.tm); const q = S.qs[S.i], ok = k === q.c;
+  if (k < 0) S.b++; else if (ok) { S.d++; S.ser++; S.en = Math.max(S.en, S.ser); S.p += Math.round(500 + 500 * Math.max(0, S.rem) / S.t); } else { S.y++; S.ser = 0; }
+  if (!ok) S.yan.push({ q: q.q, dogru: q.o[q.c], sen: k < 0 ? "(boş)" : q.o[k], e: q.e });
+  app.querySelectorAll(".o").forEach((b, i) => { b.disabled = true; b.classList.add(i === q.c ? "ok" : "no"); if (i === k) b.classList.add("sel"); });
+  $("fb").innerHTML = `<div class="big">${k < 0 ? "⏰ Süre doldu" : ok ? "✅ Doğru!" : "❌ Yanlış"}</div>${q.e ? `<div class="exp">💡 ${esc(q.e)}</div>` : ""}<div class="row"><button class="go" id="nx">${S.i + 1 < S.qs.length ? "Sonraki ➜" : "Sonucu gör 🏁"}</button></div>`;
+  $("nx").onclick = () => { S.i++; S.i < S.qs.length ? soruSolo() : bitisSolo(); };
+}
+function bitisSolo() {
+  stop(); const n = S.qs.length, yz = Math.round(S.d / n * 100), sure = Math.round((Date.now() - S.t0) / 1000);
+  view(`<div class="hero"><div class="big">${yz >= 80 ? "🏆" : yz >= 50 ? "👏" : "💪"}</div><h2>${S.d} / ${n} doğru · ${S.p} puan</h2><p>Başarı %${yz} · En uzun seri ${S.en} · ${sure} sn</p></div>
+<div class="row"><input id="ad" placeholder="Adın (sonuç tablosuna yazılır)" value="${esc(LS.g("ad") || "")}"><input id="sb" placeholder="Sınıf/şube (örn. 8-A)" value="${esc(LS.g("sb") || "")}"></div>
+<div class="row"><button class="go" id="ky">💾 Sonucumu kaydet</button><button id="tk2">🔁 Tekrar çöz</button><button id="hm2">⌂ Başa dön</button></div>
+${S.yan.length ? "<h2>Yanlışlarını gözden geçir</h2>" + S.yan.map(r => `<div class="rv"><b>${esc(r.q)}</b><br>Senin cevabın: ${esc(r.sen)}<br>✅ Doğrusu: <b>${esc(r.dogru)}</b>${r.e ? "<br>💡 " + esc(r.e) : ""}</div>`).join("") : "<p style='text-align:center'>🎉 Hiç yanlışın yok!</p>"}`);
+  $("tk2").onclick = () => solo(S.blok, n, S.t, S.bad); $("hm2").onclick = home;
+  $("ky").onclick = async () => { const ad = $("ad").value.trim(); if (!ad) return alert("Lütfen adını yaz."); LS.s("ad", ad); LS.s("sb", $("sb").value);
+    if (!API) return alert("E-Tablo bağlı değil, sonuç kaydedilemedi (örnek mod).");
+    try { await api({ a: "kaydet", ad, sinif: $("sb").value, blok: S.blok, dogru: S.d, yanlis: S.y, bos: S.b, puan: S.p, sure }); $("ky").textContent = "✔ Kaydedildi"; $("ky").disabled = true; } catch (e) { toastE(e); } };
+}
+// ===== SINIF QUIZİ: ÖĞRETMEN =====
+async function teach(b, n, t, ad) {
+  try { const d = await api({ a: "ac", blok: b, n, t }); Object.assign(S, { pin: d.pin, tkn: d.tkn, sig: "", role: "t" }); } catch (e) { return toastE(e); }
+  $("tt").textContent = "Sınıf Quizi · " + ad; stop(); tickT(); S.iv = setInterval(tickT, 1500);
+}
+async function tickT() {
+  let d; try { d = await api({ a: "durum", pin: S.pin }); } catch (e) { return; }
+  const sig = [d.faz, d.i, d.oy.length, d.say].join("|"); if ($("tm")) $("tm").textContent = d.kalan; if (sig === S.sig) return; S.sig = sig;
+  const lb = d.sira.slice(0, 5).map((r, i) => `<div><span>${i + 1}. ${esc(r.ad)}</span><b>${r.puan}</b></div>`).join("");
+  if (d.faz === "lobi") view(`<div class="hero"><p>Öğrenciler bu sayfaya girip PIN'i yazsın</p><div class="pin">${d.pin}</div><p>${d.oy.length} öğrenci katıldı</p></div><div class="chips">${d.oy.map(a => `<span class="chip">${esc(a)}</span>`).join("")}</div><div class="row"><button class="go" onclick="ilerle('basla')" ${d.oy.length ? "" : "disabled"}>▶ Başlat</button></div>`);
+  else if (d.faz === "soru") view(`<p>Soru ${d.i + 1}/${d.n} · ⏱ <b id="tm">${d.kalan}</b> sn · ✍ ${d.say}/${d.oy.length} cevapladı</p><div class="q">${esc(d.q.q)}</div><div class="opts">${d.q.o.map((o, i) => `<div class="o o${i}"><b>${"ABCD"[i]}</b> ${esc(o)}</div>`).join("")}</div><div class="row"><button onclick="ilerle('goster')">Sonucu göster</button></div>`);
+  else if (d.faz === "sonuc") view(`<p>Soru ${d.i + 1}/${d.n}</p><div class="q">${esc(d.q.q)}</div><div class="opts">${d.q.o.map((o, i) => `<div class="o o${i} ${i === d.c ? "ok" : "no"}"><b>${"ABCD"[i]}</b> ${esc(o)}</div>`).join("")}</div>${d.e ? `<div class="exp">💡 ${esc(d.e)}</div>` : ""}<h2>🏅 Sıralama</h2><div class="lb">${lb}</div><div class="row"><button class="go" onclick="ilerle('sonraki')">${d.i + 1 < d.n ? "Sonraki soru ➜" : "Bitir 🏁"}</button></div>`);
+  else { stop(); view(`<div class="hero"><div class="big">🏆</div><h2>Quiz bitti!</h2><p>Sonuçlar E-Tablo'daki "Sonuçlar" sekmesine yazıldı.</p></div><div class="lb">${d.sira.map((r, i) => `<div><span>${["🥇", "🥈", "🥉"][i] || i + 1 + "."} ${esc(r.ad)}</span><b>${r.puan}</b></div>`).join("")}</div><div class="row"><button class="go" onclick="home()">Başa dön</button></div>`); }
+}
+async function ilerle(e) { try { await api({ a: "ilerle", pin: S.pin, tkn: S.tkn, e }); S.sig = ""; tickT(); } catch (x) { toastE(x); } }
+// ===== SINIF QUIZİ: ÖĞRENCİ =====
+function join() {
+  stop(); $("tt").textContent = "Sınıfa Katıl";
+  if (!API) { alert("Sınıfa katılmak için E-Tablo bağlantısı (API) gerekir."); return home(); }
+  view(`<div class="hero"><h2>PIN ile katıl</h2></div><div class="row"><input id="pn" inputmode="numeric" maxlength="6" placeholder="PIN (6 hane)"><input id="an" placeholder="Adın" value="${esc(LS.g("ad") || "")}"></div><div class="row"><button class="go" id="kt">Katıl 🚀</button></div>`);
+  $("kt").onclick = async () => { const pin = $("pn").value.trim(), ad = $("an").value.trim(); if (!pin || !ad) return alert("PIN ve adını yaz."); LS.s("ad", ad);
+    try { const d = await api({ a: "katil", pin, ad }); Object.assign(S, { pin, pid: d.pid, sig: "", role: "s" }); stop(); tickS(); S.iv = setInterval(tickS, 1500); } catch (e) { toastE(e); } };
+}
+async function tickS() {
+  let d; try { d = await api({ a: "durum", pin: S.pin, pid: S.pid }); } catch (e) { return; }
+  const sig = [d.faz, d.i, d.ben.cev, d.ben.puan].join("|"); if ($("tm")) $("tm").textContent = d.kalan; if (sig === S.sig) return; S.sig = sig;
+  if (d.faz === "lobi") view(`<div class="hero"><div class="big">⏳</div><h2>Hazırsın, ${esc(d.ben.ad)}!</h2><p>Öğretmen quizi başlatınca sorular gelecek.</p><p>${d.oy.length} kişi katıldı</p></div>`);
+  else if (d.faz === "soru") d.ben.cev >= 0 ? view(`<div class="hero"><div class="big">✅</div><h2>Cevabın alındı</h2><p>Diğerleri bekleniyor… ⏱ <b id="tm">${d.kalan}</b></p></div>`)
+    : (view(`<p>Soru ${d.i + 1}/${d.n} · ⏱ <b id="tm">${d.kalan}</b> sn</p><div class="q">${esc(d.q.q)}</div><div class="opts">${d.q.o.map((o, i) => `<button class="o o${i}" data-k="${i}"><b>${"ABCD"[i]}</b> ${esc(o)}</button>`).join("")}</div>`),
+      app.querySelectorAll("[data-k]").forEach(b => b.onclick = async () => { try { await api({ a: "cevap", pin: S.pin, pid: S.pid, k: b.dataset.k }); S.sig = ""; tickS(); } catch (e) { toastE(e); } }));
+  else if (d.faz === "sonuc") { const ok = d.ben.cev === d.c; view(`<div class="hero"><div class="big">${d.ben.cev < 0 ? "⏰" : ok ? "🎉" : "😕"}</div><h2>${d.ben.cev < 0 ? "Cevaplamadın" : ok ? "Doğru!" : "Yanlış"}</h2><p>Doğru cevap: <b>${"ABCD"[d.c]} · ${esc(d.q.o[d.c])}</b></p><h2>${d.ben.puan} puan · ${d.ben.sira}. sıra</h2></div>${d.e ? `<div class="exp">💡 ${esc(d.e)}</div>` : ""}`); }
+  else { stop(); view(`<div class="hero"><div class="big">${d.ben.sira <= 3 ? ["🥇", "🥈", "🥉"][d.ben.sira - 1] : "🏁"}</div><h2>${d.ben.sira}. sıradasın · ${d.ben.puan} puan</h2><p>Sonuçların öğretmenine iletildi.</p></div><div class="row"><button class="go" onclick="home()">Başa dön</button></div>`); }
+}
+home();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script></body></html>

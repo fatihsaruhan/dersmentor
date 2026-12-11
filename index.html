@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Akıllı Sınıf</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6fc;--fg:#17203a;--mut:#626d88;--card:#fff;--bd:#e2e7f3;--pri:#4f46e5;--sh:0 12px 32px rgba(40,50,110,.10);font-size:16px;box-sizing:border-box}
+:root[data-theme="dark"]{--bg:#0d1122;--fg:#eef1fb;--mut:#a3adc9;--card:#161b35;--bd:#283058;--sh:0 12px 32px rgba(0,0,0,.45)}
+:root.tahta{font-size:21px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.28}
+body::before{background:#6366f1;top:-18vmax;left:-14vmax}body::after{background:#ec4899;bottom:-20vmax;right:-14vmax}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px clamp(12px,3vw,32px);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.br{display:flex;align-items:center;gap:8px;font-size:1.15rem;font-weight:800;color:var(--fg);text-decoration:none}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav button{font:inherit;font-size:.92rem;font-weight:600;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.nav button:hover{transform:translateY(-1px)}
+.nav .pb{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;border:0}
+main{max-width:1000px;margin:auto;padding:clamp(14px,3vw,30px)}
+.hero{text-align:center;margin:8px 0 22px}
+.hero h1{font-size:clamp(1.6rem,4.4vw,2.6rem);margin:0 0 6px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mut);font-size:clamp(.95rem,2.2vw,1.1rem)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:14px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--bd);font-size:.88rem;font-weight:600;color:var(--fg);text-decoration:none;box-shadow:var(--sh)}
+.bar{width:90px;height:8px;border-radius:9px;background:var(--bd);overflow:hidden;display:inline-block;vertical-align:middle;margin-left:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#06b6d4);width:0;transition:width .6s}
+.row{background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:clamp(12px,2.4vw,20px);margin-bottom:16px;box-shadow:var(--sh);animation:up .5s both}
+.row:nth-child(2){animation-delay:.07s}.row:nth-child(3){animation-delay:.14s}.row:nth-child(4){animation-delay:.21s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.g5{--g1:#38bdf8;--g2:#6366f1}.g6{--g1:#34d399;--g2:#0ea5a4}.g7{--g1:#fbbf24;--g2:#f97316}.g8{--g1:#c084fc;--g2:#ec4899}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:1.25rem}
+.gn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-size:1.5rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,16px)}
+.cd{position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(12px,2.4vw,20px);border-radius:22px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);text-decoration:none;transition:transform .18s,box-shadow .18s;min-height:150px;overflow:hidden}
+.cd::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--g1),var(--g2));opacity:0;transition:opacity .2s}
+.cd>*{position:relative}
+.cd.ready:hover,.cd.ready:focus-visible{transform:translateY(-4px) scale(1.01);box-shadow:var(--sh);outline:none}
+.cd.ready:hover::before{opacity:.10}
+.ic{width:clamp(46px,9vw,60px);height:clamp(46px,9vw,60px);border-radius:18px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;font-size:clamp(1.5rem,4vw,2rem);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.cd b{font-size:clamp(1rem,2.6vw,1.22rem)}.cd small{color:var(--mut);font-size:clamp(.78rem,1.8vw,.9rem);line-height:1.35}
+.pill{margin-top:auto;align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(34,197,94,.16);color:#16a34a}
+.cd.soon{opacity:.72;cursor:default}.cd.soon .ic{filter:grayscale(.55)}.cd.soon .pill{background:rgba(148,163,184,.2);color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 28px}
+dialog{border:0;border-radius:24px;padding:0;background:var(--card);color:var(--fg);width:min(92vw,440px);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,14,35,.6);backdrop-filter:blur(3px)}
+dialog form{padding:20px;display:grid;gap:10px}dialog h2{margin:0}dialog p{margin:0;color:var(--mut);font-size:.92rem}
+dialog input,dialog textarea{font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);width:100%}
+dialog .ac{display:flex;gap:8px;justify-content:flex-end}
+dialog button{font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);cursor:pointer}
+dialog button.go{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;border:0}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;padding:11px 18px;border-radius:14px;z-index:40;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+.toast[hidden]{display:none}
+@media(max-width:560px){.nav .t{display:none}.nav button{padding:8px 11px}.cd{min-height:132px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Ekrana sığdırma: kaydırma gerektirmez ===== */
+html,body{height:100%}
+body{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.nav{flex:none}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;width:100%;max-width:1500px;margin:0 auto;padding:clamp(8px,1.6vh,24px) clamp(10px,2vw,28px)}
+.hero{margin:0 0 clamp(6px,1.4vh,18px)}
+.hero h1{font-size:clamp(1.15rem,3.6vh,2.3rem);margin:0 0 4px}
+.hero p{font-size:clamp(.8rem,1.8vh,1.05rem)}
+.meta{margin-top:clamp(6px,1.2vh,12px)}
+#rows{flex:1 0 auto;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
+.row{flex:1 0 auto;margin:0;padding:clamp(8px,1.4vh,18px);display:flex;flex-direction:column;border-radius:clamp(18px,3vh,28px)}
+.gh{margin-bottom:clamp(4px,1vh,10px);font-size:clamp(1rem,2.4vh,1.25rem)}
+.gn{width:clamp(30px,5.4vh,46px);height:clamp(30px,5.4vh,46px);font-size:clamp(1rem,3vh,1.5rem);border-radius:clamp(10px,1.8vh,15px)}
+.cards{flex:1}
+.cd{min-height:84px;padding:clamp(6px,1.2vh,18px);gap:clamp(2px,.7vh,8px);border-radius:clamp(16px,2.6vh,22px)}
+.ic{width:clamp(34px,7vh,60px);height:clamp(34px,7vh,60px);font-size:clamp(1.1rem,3.6vh,2rem);border-radius:clamp(12px,2vh,18px)}
+.cd b{font-size:clamp(.88rem,2.2vh,1.22rem)}
+footer{flex:none;padding:6px 12px 10px}
+@media(max-height:720px){.hero p,footer,.cd small{display:none}}
+/* Akıllı tahta / geniş ekran: sınıflar soldan sağa sütun, kartlar dikey */
+@media(min-width:820px) and (min-aspect-ratio:11/10){
+#rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.row{flex:none}
+.cards{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:clamp(8px,1.6vh,16px)}
+.gh{justify-content:center}
+.cd{min-height:0}
+.ic{width:clamp(44px,9vh,84px);height:clamp(44px,9vh,84px);font-size:clamp(1.5rem,4.6vh,2.6rem)}
+.cd b{font-size:clamp(1rem,2.6vh,1.4rem)}
+}
+.dv{display:inline-flex;gap:12px;margin-left:12px;vertical-align:middle}.dv svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--mut);line-height:1.35}.ck input{width:auto;margin-top:2px}.ck a{color:#6366f1}
+dialog select{font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);width:100%}
+dialog form{max-height:88vh;overflow:auto}dialog .sm{font-size:.8rem}
+.me{margin-left:auto;font-size:.72rem;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+#vh,#vg{flex:1;min-height:0;display:flex;flex-direction:column}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(10px,2vw,22px)}
+.gt{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.4vh,14px);min-height:110px;border-radius:clamp(22px,4vh,34px);background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);text-decoration:none;color:var(--fg);transition:transform .18s;animation:up .5s both}
+.gt::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--g1),var(--g2));opacity:.09}
+.gt:hover{transform:translateY(-4px) scale(1.015)}
+.gt .gn{position:relative;width:clamp(56px,12vh,110px);height:clamp(56px,12vh,110px);font-size:clamp(1.8rem,6vh,3.4rem);border-radius:clamp(18px,3.6vh,30px)}
+.gt b{position:relative;font-size:clamp(1.1rem,3vh,1.9rem)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),320px));gap:16px;justify-content:center}
+.mods .cd{min-height:190px}
+@media(min-width:820px) and (min-aspect-ratio:11/10){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header class="nav">
+<a class="br" href="index.html">📚 <span id="sn">Akıllı Sınıf</span></a>
+<nav><button data-a="c" aria-label="Bize ulaşın">✉ <span class="t">Bize ulaşın</span></button><button class="pb" data-a="s" id="ub" aria-label="Üye ol">🔔 <span class="t">Üye ol</span></button><button data-a="th" aria-label="Tema">🌓</button><button data-a="tb" aria-label="Tahta modu">🖥</button><button id="ins" hidden aria-label="Uygulamayı yükle">📲 <span class="t">Yükle</span></button></nav>
+</header>
+<main>
+<section id="vh"><div class="hero"><h1>Merhaba! Sınıfını seç</h1><p>Hangi sınıftasın?</p></div><div class="tiles" id="tiles"></div></section>
+<section id="vg" hidden><div class="hero"><a class="chip" href="#" style="display:inline-block;margin-bottom:10px">← Sınıflar</a><h1 id="gtt"></h1><p>Bir bölüm seç.</p></div><div class="mods" id="mods"></div></section>
+</main>
+<footer>© <span id="yl"></span> <span id="sn2">Akıllı Sınıf</span><span class="dv" aria-label="Akıllı tahta, bilgisayar, tablet ve telefonda çalışır">
+<svg viewBox="0 0 24 24"><title>Akıllı tahta</title><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M12 16v4M8 21h8"/></svg>
+<svg viewBox="0 0 24 24"><title>Bilgisayar</title><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+<svg viewBox="0 0 24 24"><title>Tablet</title><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18.5" r=".8"/></svg>
+<svg viewBox="0 0 24 24"><title>Telefon</title><rect x="8" y="2" width="8" height="20" rx="2"/><path d="M11 19h2"/></svg></span></footer>
+
+<dialog id="dc"><form method="dialog" id="fc"><h2>✉ Bize ulaşın</h2><p id="nc">Mesajınız e-posta uygulamanızda açılır.</p>
+<input id="cn" placeholder="Adınız" autocomplete="name"><input id="ce" type="email" placeholder="E-posta adresiniz" autocomplete="email"><textarea id="cm" rows="4" placeholder="Mesajınız" required></textarea>
+<div class="ac"><button type="button" data-x="dc">Kapat</button><button class="go" type="submit">Gönder</button></div></form></dialog>
+<dialog id="dm"><form method="dialog" id="fm"><h2 id="mt">🔔 Üye ol</h2><p>Yeni konu ve soru modülleri eklendiğinde haberdar olun, sınıfınıza uygun içerikleri öne çıkaralım. <b>*</b> zorunlu alan.</p>
+<input id="mn" placeholder="Ad Soyad *" required autocomplete="name">
+<input id="me" type="email" placeholder="E-posta *" required autocomplete="email">
+<input id="mp" type="tel" placeholder="Telefon (isteğe bağlı)" autocomplete="tel">
+<select id="mr" required><option value="">Ben … *</option><option>Öğrenci</option><option>Veli</option><option>Öğretmen</option></select>
+<select id="mc2" required><option value="">Sınıf *</option><option>5</option><option>6</option><option>7</option><option>8</option><option>Diğer</option></select>
+<input id="ms" placeholder="Okul / şehir (isteğe bağlı)" autocomplete="organization">
+<label class="ck"><input type="checkbox" id="mb" checked><span>Yeni modüller için bana e-posta gönderin (istediğiniz zaman vazgeçebilirsiniz).</span></label>
+<label class="ck"><input type="checkbox" id="mk" required><span>Kişisel verilerimin üyelik ve bildirim amacıyla işlenmesini kabul ediyorum. <a href="#" id="kvkk">Aydınlatma metni</a> *</span></label>
+<p class="sm">18 yaşından küçükler veli onayıyla üye olmalıdır.</p>
+<div class="ac"><button type="button" id="mx" hidden>Kaydı sil</button><button type="button" data-x="dm">Kapat</button><button class="go" type="submit" id="mg">Üye ol</button></div></form></dialog>
+<div class="toast" id="ts" hidden></div>
+<script>
+// ===== AYARLAR (buradan düzenleyin) =====
+const AYAR = {
+  siteAdi: "Akıllı Sınıf",
+  eposta: "",      // "Bize ulaşın" mesajlarının gideceği adres, örn. "ben@ornek.com"
+  formUrl: "",      // Üyelik bilgilerinin gönderileceği adres (Google Apps Script web uygulaması, Formspree vb.). Boşsa e-posta ile gönderilir.
+  gizlilikUrl: ""   // Aydınlatma metni / gizlilik sayfası bağlantısı
+};
+// ===== SINIFLAR VE MODÜLLER =====
+const SINIFLAR = [5, 6, 7, 8];
+const MODULLER = [
+  { id: "konu", ad: "Dokunmatik Kartlar", ik: "👆", ac: "Dokunarak açılan kelime ve konu kartları", yol: s => `konu.html?sinif=${s}` }
+  // İleride: { id: "soru", ad: "Soru Çözümü", ... }, { id: "quiz", ... }, { id: "ezber", ... }
+];
+// Dosya adıyla (file://) açıldığında hazır sayılacak bölümler. Sunucuda otomatik algılanır.
+const HAZIR = ["8-konu"];
+// ===== YARDIMCILAR =====
+const $ = id => document.getElementById(id), LS = { g: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, s: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const root = document.documentElement;
+function toast(m) { const t = $("ts"); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+root.dataset.theme = LS.g("tema") || "light";
+if (LS.g("tahta") === "1") root.classList.add("tahta");
+document.title = AYAR.siteAdi; $("sn").textContent = $("sn2").textContent = AYAR.siteAdi; $("yl").textContent = new Date().getFullYear();
+// ===== ANA EKRAN (yalnızca sınıflar) VE SINIF SAYFASI =====
+$("tiles").innerHTML = SINIFLAR.map((s, i) => `<a class="gt g${s}" href="#s${s}" style="animation-delay:${i * .07}s"><span class="gn">${s}</span><b>${s}. Sınıf</b></a>`).join("");
+async function var_mi(u) { try { return (await fetch(u, { method: "HEAD", cache: "no-store" })).ok; } catch (e) { return false; } }
+function route() {
+  const m = /^#s(\d)$/.exec(location.hash), n = m ? +m[1] : 0;
+  if (!SINIFLAR.includes(n)) { $("vh").hidden = false; $("vg").hidden = true; document.title = AYAR.siteAdi; return; }
+  $("vh").hidden = true; $("vg").hidden = false; $("vg").className = "g" + n; $("gtt").textContent = n + ". Sınıf"; document.title = n + ". Sınıf · " + AYAR.siteAdi; scrollTo(0, 0);
+  $("mods").innerHTML = MODULLER.map(md => `<a class="cd soon" data-id="${n}-${md.id}" href="#"><div class="ic">${md.ik}</div><b>${md.ad}</b><small>${md.ac}</small><span class="pill">⏳ Yakında</span></a>`).join("");
+  document.querySelectorAll("#mods .cd").forEach(async el => {
+    const md = MODULLER.find(x => x.id === el.dataset.id.split("-")[1]);
+    let ok = HAZIR.includes(el.dataset.id);
+    if (!ok && location.protocol !== "file:") ok = (await var_mi(md.yol(n).split("?")[0])) && (await var_mi(`veri/sinif-${n}-${md.id}.csv`));
+    if (ok) { el.classList.replace("soon", "ready"); el.href = md.yol(n); el.querySelector(".pill").textContent = "✔ Hazır"; }
+  });
+}
+addEventListener("hashchange", route);
+$("mods").addEventListener("click", e => { const a = e.target.closest(".cd"); if (a && a.classList.contains("soon")) { e.preventDefault(); toast("Bu bölüm hazırlanıyor. Yakında burada olacak! 🚀"); } });
+route();
+// ===== ÜST MENÜ =====
+const mailto = (konu, govde) => `mailto:${AYAR.eposta}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(govde)}`;
+document.querySelector(".nav").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a;
+  if (a === "c") { $("nc").textContent = AYAR.eposta ? "Mesajınız e-posta uygulamanızda açılır." : "Not: e-posta adresi henüz tanımlı değil (index.html > AYAR.eposta)."; $("dc").showModal(); }
+  if (a === "s") openUye();
+  if (a === "th") { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; LS.s("tema", root.dataset.theme); }
+  if (a === "tb") { root.classList.toggle("tahta"); LS.s("tahta", root.classList.contains("tahta") ? "1" : "0"); toast(root.classList.contains("tahta") ? "Tahta modu açık: her şey büyütüldü" : "Tahta modu kapalı"); }
+});
+document.querySelectorAll("[data-x]").forEach(b => b.onclick = () => $(b.dataset.x).close());
+$("fc").onsubmit = () => { location.href = mailto(AYAR.siteAdi + " · Mesaj", `${$("cn").value} (${$("ce").value})\n\n${$("cm").value}`); };
+const uye = () => { try { return JSON.parse(LS.g("uye") || "null"); } catch (e) { return null; } };
+const ad1 = u => (u.ad || "").split(" ")[0].replace(/[<>&"]/g, "");
+function uyeUI() {
+  const u = uye(); $("ub").innerHTML = u ? `👤 <span class="t">${ad1(u)}</span>` : `🔔 <span class="t">Üye ol</span>`;
+  document.querySelectorAll(".me").forEach(x => x.hidden = !(u && String(u.sinif) === x.dataset.s));
+  document.querySelector(".hero h1").textContent = u ? `Merhaba ${ad1(u)}! Bugün ne çalışıyoruz?` : "Merhaba! Bugün ne çalışıyoruz?";
+}
+function openUye() {
+  const u = uye(), f = { mn: "ad", me: "eposta", mp: "tel", mr: "rol", mc2: "sinif", ms: "okul" };
+  for (const k in f) $(k).value = u ? (u[f[k]] || "") : "";
+  $("mb").checked = u ? !!u.bulten : true; $("mk").checked = !!u;
+  $("mt").textContent = u ? "👤 Üyelik bilgilerim" : "🔔 Üye ol"; $("mg").textContent = u ? "Güncelle" : "Üye ol"; $("mx").hidden = !u;
+  $("dm").showModal();
+}
+$("kvkk").onclick = e => { e.preventDefault(); if (AYAR.gizlilikUrl) open(AYAR.gizlilikUrl, "_blank"); else toast("Toplanan bilgiler: ad, e-posta, rol, sınıf (ve isteğe bağlı telefon, okul). Amaç: üyelik ve bildirim."); };
+$("mx").onclick = () => { LS.s("uye", ""); $("dm").close(); uyeUI(); toast("Bu cihazdaki üyelik kaydı silindi."); };
+$("fm").onsubmit = () => {
+  const u = { ad: $("mn").value.trim(), eposta: $("me").value.trim(), tel: $("mp").value.trim(), rol: $("mr").value, sinif: $("mc2").value, okul: $("ms").value.trim(), bulten: $("mb").checked, tarih: new Date().toISOString(), site: AYAR.siteAdi };
+  LS.s("uye", JSON.stringify(u)); uyeUI();
+  const ozet = `Ad: ${u.ad}\nE-posta: ${u.eposta}\nTelefon: ${u.tel || "-"}\nRol: ${u.rol}\nSınıf: ${u.sinif}\nOkul/şehir: ${u.okul || "-"}\nBülten: ${u.bulten ? "Evet" : "Hayır"}`;
+  if (AYAR.formUrl) fetch(AYAR.formUrl, { method: "POST", mode: "no-cors", body: JSON.stringify(u) }).then(() => toast("Üyeliğiniz alındı. Teşekkürler! 🎉")).catch(() => toast("Gönderilemedi, lütfen tekrar deneyin."));
+  else if (AYAR.eposta) { location.href = mailto(AYAR.siteAdi + " · Üyelik", ozet); toast("Üyelik e-postanız hazırlandı."); }
+  else toast("Bilgileriniz bu cihaza kaydedildi. Gönderim için AYAR.formUrl veya AYAR.eposta tanımlayın.");
+};
+uyeUI();
+
+let dpr; addEventListener("beforeinstallprompt", e => { e.preventDefault(); dpr = e; $("ins").hidden = false; });
+$("ins").onclick = async () => { dpr.prompt(); await dpr.userChoice; $("ins").hidden = true; };
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script></body></html>

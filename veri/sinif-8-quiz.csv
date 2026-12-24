@@ -1,0 +1,182 @@
+Sayı,Soru,A,B,C,D,Doğru Cevap
+1,Addiction,Bağımlılık,Beğeni,Güvenlik,Hırsızlık,A
+2,Again,İkinci,Tekrar,Asla,Sonra,B
+3,Angry,Mutlu,Uykulu,Kızgın,Üzgün,C
+4,Application,Cihaz,Program,Oyun,Uygulama,D
+5,Appointment,Müsait,Mesaj,Randevu,Yoğun,C
+6,Arrive,Almak,Varmak,Göndermek,Bağışlamak,B
+7,Available,Müsait,Meşgul,Mutlu,Yoğun,A
+8,Bad line,Ucuz hat,Sıra,Sosyal ağ,Bozuk hat,D
+9,Bill,Tarife,Ücret,Fatura,Paket,C
+10,Book,Kesmek,Yer ayırtmak,Kapatmak,Aramak,B
+11,Bored,Sıkılmış,Mutlu,Şaşkın,Sinirli,A
+12,Busy,Rahat,Pahalı,Sağlıklı,Meşgul,D
+13,Buy,Kullanmak,Kapatmak,Satın almak,Eğitmek,C
+14,Call,Bulmak,Aramak,Görüşmek,Şaşırmak,B
+15,Call back,Geri aramak,Çağırmak,Yakalamak,Satın almak,A
+16,Call center,Randevu,Uçak bileti,Arama özeti,Çağrı merkezi,D
+17,Calm down,Mutlu ol,Çabuk ol,Sakin ol,Dikkatli ol,C
+18,Collect,Eşlik etmek,Toplamak,Sinirlenmek,Çoğaltmak,B
+19,Communicate,İletişim kurmak,Mezun olmak,Almak,Seçmek,A
+20,Complaint,İstek,Dilek,Rica,Şikâyet,D
+21,Con,Gelişim,Olumlu yan,Olumsuz yan,Avantaj,C
+22,Confirm,Beklemek,Onaylamak,Kapatmak,Açmak,B
+23,Connect,Bağlamak,Eklemek,Seçmek,Kesmek,A
+24,Connection,Mesaj,Konuşma,İstek,Bağlantı,D
+25,Contact,Varış,Uçuş,İletişim,Çağrı,C
+26,Cool,Sıcak,"Havalı, harika",Bozuk,Kötü,B
+27,Crazy,Çılgın,Akıllı,Mükemmel,Sakin,A
+28,Dial,Yazmak,Not tutmak,Bağlamak,Tuşlamak,D
+29,Doorbell,Telefon pili,Ekran ışığı,Kapı zili,Telefon müziği,C
+30,Easy,Zor,Kolay,Pahalı,Anlaşılmaz,B
+31,Educative,Eğitici,Neşeli,Şiddetli,Ciddi,A
+32,Exam,Okul,Program,Karantina,Sınav,D
+33,Expensive,Yakın,Ucuz,Pahalı,Kaliteli,C
+34,Face,Temas,Yüz,Sohbet,Anlayış,B
+35,Face to face,Yüz yüze,Çevrim içi,Anlık mesaj,Yüzde yüz,A
+36,Flight,Bilet,Takip,Rezervasyon,Uçuş,D
+37,Forget,Gelişmek,Toplamak,Unutmak,İcat etmek,C
+38,Future,Geçmiş,Gelecek,Şu an,Şimdi,B
+39,Get angry,Kızmak,Gülmek,Utanmak,Sıkılmak,A
+40,Get back,Almak,Sevmek,Katılmak,Geri dönmek,D
+41,Hang on,Seçmek,Satın almak,Beklemek,Açmak,C
+42,Hang up,Seçmek,Kapatmak,Konuşmak,Aramak,B
+43,Happy,Mutlu,Berbat,Kötü,Uykulu,A
+44,Harmful,Yararlı,Hızlı,Güvenli,Zararlı,D
+45,Healthy,Hasta,Besleyici,Sağlıklı,Bağımlı,C
+46,Hear,Bağışlamak,Duymak,Anlamak,Başvurmak,B
+47,Help,Yardım etmek,Yaşamak,Bağışlamak,Zorla girmek,A
+48,Hold on,Eklemek,Kapatmak,Almak,Beklemek,D
+49,Hour,Ay,Saniye,Saat,Dakika,C
+50,Idea,Amaç,Fikir,Hedef,Plan,B
+51,Invent,İcat etmek,Kızmak,Geliştirmek,Varmak,A
+52,Keep in touch,Aramak,Onaylamak,Kapatmak,İletişim kurmak,D
+53,Latest,İlk,En kötü,En son,En çok,C
+54,Leave,Kavuşmak,Bırakmak,Birleşmek,Beklemek,B
+55,Letter,Mektup,Posta kartı,Şiir,Şikayet,A
+56,Make,Yazmak,Göndermek,Almak,Yapmak,D
+57,Meet up,Sormak,Hazırlamak,Buluşmak,Paylaşmak,C
+58,Memo,Anlaşma,Kısa not,Görüşme,Katkı,B
+59,Message,Mesaj,Not,Mektup,İstek,A
+60,Minute,Saat,Saniye,Gün,Dakika,D
+61,Mobile phone,Mesaj,Mektup,Cep telefonu,Radyo,C
+62,Need,Bağlanmak,İhtiyaç duymak,Yazmak,Fark etmek,B
+63,Offline,Çevrim dışı,Mesaj,Yer ayırma,Çevrim içi,A
+64,Online,Çevrim dışı,Bozuk,Yakın,Çevrim içi,D
+65,Opinion,İleti,Randevu,Fikir,Program,C
+66,Pick up,Tuşlamak,Telefonu açmak,Beklemek,Bağlanmak,B
+67,Please,Lütfen,Rica ederim,Belki,Çok isterim,A
+68,Postcard,Mesaj,E-mail,Görüşme,Kartpostal,D
+69,Press,Almak,Uğramak,Basmak,Uçmak,C
+70,Pro,Karar,Olumlu yan,Olumsuz yan,Eğitim,B
+71,Put through,Bağlamak,Aramak,Bozulmak,Açmak,A
+72,Repeat,Yapmak,Olmak,Yazmak,Tekrarlamak,D
+73,Reserve,İlerlemek,Uygulama,Yer ayırtmak,Görüşme,C
+74,Ring,Onaylamak,Çalmak,Birini aramak,Sakinleşmek,B
+75,Safety,Güvenlik,Seçenek,Risk,Eleman,A
+76,Scared,Sessiz,Endişeli,Heyecanlı,Korkmuş,D
+77,Send,Almak,Varmak,Göndermek,Düzenlemek,C
+78,Shopping,Emanet,Alışveriş,Hat,Hırsızlık,B
+79,Single,Tek yön,Uçuş,Gidiş dönüş,Bilet,A
+80,Sleepy,Sevecen,Acıkmış,Utanmış,Uykulu,D
+81,Smart,Komik,Ciddi,Akıllı,Aptal,C
+82,Smartphone,Akıllı tahta,Akıllı telefon,Akıllı TV,Akıllı öğrenci,B
+83,Smoke signal,Duman işareti,Mektup,Kamp ateşi,Haberci kuş,A
+84,Social network,Televizyon,Hızlı mesaj,Internet,Sosyal ağ,D
+85,Speak,Açmak,Pişirmek,Konuşmak,Beklemek,C
+86,Study,Bağlamak,Ders çalışmak,Yer ayırmak,Sağlamak,B
+87,Surprised,Şaşırmış,Geçmiş olsun,Kızgın,Mutlu,A
+88,Take care,Susmak,Teşekkürler,Rica ederim,Kendine iyi bak,D
+89,Talk,Vermek,Uğramak,Konuşmak,Çevirmek,C
+90,Tell,Duman,Söylemek,Cevaplamak,Katılmak,B
+91,Text,Mesaj,Bilet,Telgraf,Mektup,A
+92,Ticket,Bağlamak,Randevu,Hazırlık,Bilet,D
+93,Try,Öğrenmek,Yazmak,Denemek,Çağırmak,C
+94,Use,Ucuz,Kullanmak,Zararlı,Paylaşmak,B
+95,Useful,Yararlı,Görüntülü sohbet,Buluşmak,Yanlış,A
+96,Video chat,Neredesin,Sınav olmak,Bağlanmak,Görüntülü sohbet,D
+97,What's up,Rica ederim,Endişeli,N'aber,Üzgünüm,C
+98,Worried,Mutlu,Endişeli,Sinirli,Başarılı,B
+99,Write,Yazmak,Göndermek,Katılmak,Önemsemek,A
+100,Engaged,Geri dönmek,Telefonu kapatmak,Mesaj bırakmak,Meşgul olmak,D
+101,Booking,Beklemek,Kitap okumak,Rezervasyon,Ürün değiştirmek,C
+102,Write down,Not almak,Mesaj atmak,Sesli konuşmak,Mektup yazmak,A
+103,Security,İletişim,Güvenlik,Mülteci,Mesafe,B
+104,Customer service,Şehir merkezi,Çağrı merkezi,Alışveriş merkezi,Müşteri hizmetleri,D
+105,Meeting,Katılım,Toplantı,Aktarmak,Bağlanmak,B
+106,Urgent,Sonuç,Faydalı,Acil,Farklı,C
+107,Write a letter,Mektup yazmak,Kartpostal yazmak,Mesaj bırakmak,Yüz yüze konuşmak,A
+108,Send a fax,Mail atmak,İrtibatta olmak,İcat etmek,Faks göndermek,D
+109,Refundable,Peşin ödeme,Geri dönüşüm,İade edilebilir,İade edilemez,C
+110,Share,Araştırmak,Paylaşmak,Kullanmak,Buluşmak,B
+111,Flight ticket,Uçak bileti,Sinema bileti,Rezervasyon,Tiyatro bileti,A
+112,Answer,Bir an önce,Zorla girmek,Telefonla aramak,Cevap vermek,D
+113,Share an opinion,Uyarmak,Fikir paylaşmak,Not almak,Sesli konuşmak,B
+114,Take a memo,Davet almak,Şikayet etmek,Not almak,Cevap beklemek,C
+115,Embarrassed,Utanmış,Sıkılmış,Korkmuş,Üzgün,A
+116,Sad,Uykulu,Korkmuş,Kızgın,Üzgün,D
+117,Return product,Çöp toplamak,Ürünü iade etmek,İcat etmek,Ürün değiştirmek,B
+118,Change product,Bilet ayırtmak,Şikayet etmek,Ürün değiştirmek,Ürünü iade etmek,C
+119,Return ticket,Gidiş-dönüş bileti,Gidiş bileti,Tek taraflı bilet,Uçak bileti,A
+120,Make a complaint,İrtibata geçmek,Telefonu açmak,Karar vermek,Şikayet etmek,D
+121,Plant trees,Mülteci,Ağaç dikmek,Yardım göndermek,Sahip olmak,B
+122,Refugee,Zannetmek,Söylemek,Mülteci,Tekrar etmek,C
+123,Donate clothes,Kıyafet bağışlamak,Online kıyafet almak,Eski kıyafetler,Yeni kıyafetler,A
+124,Collect garbage,Meşgul olmak,Orada olmak,Sakin olmak,Çöp toplamak,D
+125,Share ideas,Not almak,Fikirleri paylaşmak,Şikayet etmek,Mesaj yazmak,B
+126,Decide,Mesaj almak,Yardım göndermek,Karar vermek,Davet almak,C
+127,Leave a message,Mesaj bırakmak,Mesaj göndermek,Mesajlaşmak,Mesaj almak,A
+128,Voicemail,E-mail,Onay mesajı,Not almak,Sesli mesaj,D
+129,Conversation,Yorgun,"Konuşma, sohbet",Utanmış,Uykulu,B
+130,Participant,Amaç,Toplantı,Katılımcı,Etkileşim,C
+131,Perhaps,Belki,Muhtemelen,Eminim,Sanırım,A
+132,Probably,Bence,Umarım,Eminim,Muhtemelen,D
+133,I suppose...,İnanıyorum ki,Sanırım,Umarım,Eminim,B
+134,I believe...,Sanırım,Bence,İnanıyorum ki,Korkarım ki,C
+135,I am afraid...,Korkarım ki,Eminim,Sanırım,Bence,A
+,,,,,,
+136,Comment,İptal etmek,Yorum,Arama,Çağrı,B
+137,Express,İade etmek,Değiştirmek,İfade etmek,Hızlandırmak,C
+138,Product,Ürün,Üretmek,Hazırlamak,Fark etmek,A
+139,Notice,Biçim vermek,Tekrarlamak,Önemsemek,Farkına varmak,D
+140,Important,Tehlikeli,Önemli,Başarılı,Kesinlikle,B
+141,Feel,Hissetmek,Sonbahar,Düşmek,Seyretmek,A
+142,Text a message,Mesaj bırakmak,Mesaj almak,Mesaj yazmak,Mesaj isteği,C
+143,Company,Kampanya,Fabrika,Büro,Şirket,D
+144,Response,"İleti, mesaj","Karşılık, cevap",Saygı göstermek,Sanmak,B
+145,Want,Cevap vermek,Aramak,İstemek,Kabul etmek,C
+146,Joke,Şaka,Yanlış anlama,Hırsız,Zorlamak,A
+147,Disturb,Haber vermek,Şikayet etmek,Dinlenmek,Rahatsız etmek,D
+148,Loud,Kısık sesle,Yüksek sesli,Sıralı şekilde,Tartışmak,B
+149,Soon,Yakında,Geçmişte,Olduğunca,Bittiğinde,A
+150,Easy way,Zor seçim,Erken uyanmak,Kolay yol,Hızlı arama,C
+151,Upset,Endişeli,Korkmuş,Şaşırmış,Üzgün,D
+152,Return,Tek yön bilet,Gidiş dönüş bilet,İptal etmek,Yer ayırtmak,B
+153,Change,Şarj etmek,Değiştirmek,Şans bulmak,Uzatmak,B
+154,Information,Bilgi,Olay,Evrilmek,Telefonu aktarmak,A
+155,Warranty,Zenginlik,Fakirlik,Garanti,İade etmek,C
+156,Via,Alet,İpucu,Gönderi,Yoluyla,D
+157,Pros,Faydalar,Zararlar,İşaretliler,Konuşmalar,A
+158,Order,Şirket,Sipariş vermek,Kesinlikle,Uzak yer,B
+159,Communication,Toplu taşıma,Ulaşım,İletişim,Etkileşim,C
+160,Clarification,Çağırmak,Utanmış,Randevu,Açıklık getirmek,D
+161,Cons,İçerik,Eksiler,Bilgi aktarmak,Artılar,B
+162,Wonder,Endişelenmek,Berbat,Daha iyi,Güvenmek,A
+163,Spell,Tekrar Etmek,Konuşmak,Hecelemek,Söylemek,C
+164,Polite,Düzenli,Kaba,Dağınık,Kibar,D
+165,Customer,Misafir,Müşteri,Ev sahibi,Satıcı,B
+166,Delivery,Teslimat,Zarar vermek,İptal etmek,Varış yeri,A
+167,Get somebody,Birine aktarmak,Birini tlfna vermek,Birini bağlamak,Görüşme,B
+168,Say,Konuşmak,İletişim kurmak,Söylemek,Denemek,C
+169,Wait,Denemek,Bekletmek,Merak etmek,Beklemek,D
+170,Cell phone,Akıllı telefon,Cep telefonu,Telefon görüşmesi,Sim kart,B
+171,Line,Hat,Not,Mesaj,Tuşlamak,A
+172,Medical care,Tıp okumak,Ameliyat etmek,Tıbbi yardım,Çaresiz kalmak,C
+173,Reservation,Bırakmak,Sormak,İlgilenmek,Yer ayırtma,D
+174,Ask,İfade etmek,Sormak,Çözmek,Durdurmak,B
+175,Take message,Mesaj almak,Mesaj yazmak,Mesajlaşmak,Mesaj göndermek,A
+176,Extension,Telefonu aktarmak,Meşgul,Dahili hat,İletişim kurmak,C
+177,Disabled,Ulaşamamak,Yer ayırtmak,Karar vermek,Engelli,D
+178,Evolve,Görüşme,Gelişmek,İç hat,Bağlamak,B
+179,Solve,Çözmek,Zorlanmak,Sanırım,İpucu,A
+180,Neighbour,Mahalle,Esnaf,Komşu,Muhtar,C

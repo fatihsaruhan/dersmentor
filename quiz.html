@@ -92,7 +92,8 @@ body.exam{overscroll-behavior:none}body.exam .xcard,body.exam .xcard *{-webkit-u
 <script>
 // ===== AYARLAR =====
 const SINIF = new URLSearchParams(location.search).get("sinif") || "8";
-const CSV_YOLU = "veri/sinif-" + SINIF + "-quiz.csv";   // Excel'den "CSV UTF-8" olarak indirip bu adla veri/ klasörüne koyun
+const CSV_YOLU = "veri/sinif-" + SINIF + "-quiz.csv";   // GitHub'daki dosya (yedek)
+const CSV_GOOGLE = (typeof QUIZ_CSV !== "undefined" && QUIZ_CSV[SINIF]) || "";   // isteğe bağlı: ayar.js içindeki Google E-Tablo "Web'de yayınla" CSV adresi
 // TAKIP adresi artık ayar.js dosyasındadır.
 const BLOK = ["Friendship","Teen Life","In the Kitchen","On the Phone","The Internet","Adventures","Tourism","Chores","Science","Natural Forces","Genel Tekrar"];
 const EMO = ["🤝","🎧","🍳","📱","🌐","🧭","🧳","🧹","🔬","🌪️","🏆"];
@@ -138,7 +139,11 @@ function parseQuiz(t) {
   return U;
 }
 let UN = BLOK.map((n, i) => ({ n, quizzes: i ? [] : [{ no: 1, title: "Örnek Quiz", pass: "", sure: 3, nq: 0, kar: true, goster: true, ayr: 0, ses: false, tam: false, qs: ORNEK, unit: 0 }] })), DEMO = true;
-async function load() { try { const r = await fetch(CSV_YOLU, { cache: "no-store" }); if (r.ok) { UN = parseQuiz(await r.text()); DEMO = false; } } catch (e) {} }
+async function load() {
+  for (const u of [CSV_GOOGLE, CSV_YOLU].filter(Boolean)) {
+    try { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) continue; const t = await r.text(); if (/^\s*</.test(t)) continue; UN = parseQuiz(t); DEMO = false; return; } catch (e) {}
+  }
+}
 // ===== ŞİFRE (düz yazı ya da SHA-256 özeti) =====
 async function hx(t) { if (!(window.crypto && crypto.subtle)) return ""; const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("dersmentor:" + t.trim().toLowerCase())); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 20); }
 const isHash = p => /^[0-9a-f]{20}$/i.test(p);

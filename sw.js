@@ -1,5 +1,5 @@
 // Akıllı Sınıf · sw.js (çevrimdışı çalışma). Sürüm değişince V'yi artırın.
-const V = "aio-v17", CORE = ["./", "index.html", "konu.html", "quiz.html", "manifest.webmanifest", "icon-192.png", "icon-180.png", "favicon.svg", "gizlilik.html", "ayar.js", "kagit.html"];
+const V = "aio-v20", CORE = ["./", "index.html", "konu.html", "quiz.html", "manifest.webmanifest", "icon-192.png", "icon-180.png", "favicon.svg", "gizlilik.html", "ayar.js", "kagit.html"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => clients.claim())); });
 self.addEventListener("fetch", e => {

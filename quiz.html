@@ -341,6 +341,28 @@ function track(a) {
 function flush() { if (!TAKIP || !navigator.onLine) return; const v = LS.g("qbk"); if (!v) return; try { post(JSON.parse(v)); } catch (e) {} setTimeout(() => LS.d("qbk"), 4000); }
 addEventListener("online", flush); flush();
 addEventListener("beforeunload", e => { if (document.body.classList.contains("exam") && S.x && !S.x.done) { e.preventDefault(); e.returnValue = ""; } });
+// ===== BAĞLANTI TANISI (öğretmen): quiz.html?sinif=7#tani =====
+async function tani() {
+  $("tt").textContent = "Bağlantı tanısı"; const sat = [], ip = [];
+  const add = (a, b, ok) => sat.push(`<div><span>${esc(a)}</span><b>${ok === true ? "✅ " : ok === false ? "❌ " : ""}${esc(b)}</b></div>`);
+  add("Sınıf (adresteki ?sinif=)", SINIF);
+  const ay = typeof QUIZ_CSV !== "undefined"; add("ayar.js", ay ? "yüklendi, QUIZ_CSV okundu" : "QUIZ_CSV bulunamadı (dosya yüklenmemiş, içinde yazım hatası var ya da QUIZ_CSV satırı eklenmemiş)", ay);
+  if (!ay) ip.push("ayar.js içinde  const QUIZ_CSV = { 5: \"...\", 6: \"...\", 7: \"...\", 8: \"...\" };  satırı bulunmalı ve dosyada yalnızca bir kez geçmeli. Aynı satırı iki kez eklediyseniz dosya hata verir.");
+  add("Bu sınıf (" + SINIF + ") için Google adresi", CSV_GOOGLE ? CSV_GOOGLE.slice(0, 80) + "…" : "boş → GitHub dosyası kullanılacak", CSV_GOOGLE ? true : null);
+  if (ay && !CSV_GOOGLE) ip.push("QUIZ_CSV içinde " + SINIF + " numaralı satır boş. Adresi doğru sınıfın yanına tırnak içinde yapıştırdığınızdan emin olun.");
+  for (const [ad, u] of [["Google adresi", CSV_GOOGLE], ["GitHub dosyası " + CSV_YOLU, CSV_YOLU]]) {
+    if (!u) continue;
+    try {
+      const r = await fetch(u, { cache: "no-store" }), t = await r.text(), html = /^\s*</.test(t); let n = "", iyi = r.ok && !html;
+      if (iyi) { const U = parseQuiz(t), c = U.reduce((x, y) => x + y.quizzes.length, 0); n = " · " + c + " quiz bulundu"; if (!c) { iyi = false; ip.push(ad + ": dosya okundu ama içinde yayınlanmış quiz yok. Yanlış sekmeyi yayınlamış olabilirsiniz (sekme AIO quiz düzeninde olmalı) ya da quizlerin Yayın hücresi Hayır / soru satırları boş."); } }
+      add(ad, "HTTP " + r.status + (html ? " · HTML döndü, CSV değil" : " · " + t.length + " karakter") + n, iyi);
+      if (html && u === CSV_GOOGLE) ip.push("Google adresi CSV yerine web sayfası (HTML) döndürüyor. Web'de yayınla ekranında 'Tüm belge' yerine ilgili SEKMEYİ, biçim olarak 'Virgülle ayrılmış değerler (.csv)' seçin. Doğru adres  ...output=csv  ile biter.");
+      if (!r.ok && u === CSV_GOOGLE) ip.push("Google adresi hata verdi (HTTP " + r.status + "): yayın kapatılmış ya da adres eksik kopyalanmış olabilir.");
+    } catch (e) { add(ad, "okunamadı (" + e.message + ")", false); if (u === CSV_GOOGLE) ip.push("Google adresine erişilemedi: internet bağlantısı, tırnak işareti ya da adres hatası olabilir."); }
+  }
+  view(`<div class="hero"><h2>🔧 Bağlantı tanısı</h2><p>Quiz verisi nereden okunuyor?</p></div><div class="lb">${sat.join("")}</div>${ip.length ? "<h3 class='uh'>Olası nedenler</h3><div class='lb'>" + ip.map(x => `<div><b>${esc(x)}</b></div>`).join("") + "</div>" : "<p style='text-align:center'>Sorun görünmüyor ✅</p>"}<div class="row"><button id="gb">← Quizler</button></div>`);
+  $("gb").onclick = () => { location.hash = ""; load().then(home); };
+}
 // ===== ŞİFRE ÜRETİCİ (öğretmen): quiz.html#sifre =====
 function sifreAraci() {
   $("tt").textContent = "Şifre üretici";
@@ -348,6 +370,6 @@ function sifreAraci() {
   $("so").onclick = async () => { const v = $("sf").value.trim(); if (!v) return; $("sx").textContent = (await hx(v)) || "Bu tarayıcı desteklemiyor (https gerekir)"; };
 }
 function gc(path, title, ev) { let n = 0; const t = setInterval(() => { if (window.goatcounter && window.goatcounter.count) { clearInterval(t); window.goatcounter.count({ path, title, event: !!ev }); } else if (++n > 40) clearInterval(t); }, 250); }
-load().then(() => { location.hash === "#sifre" ? sifreAraci() : home(); });
+if (location.hash === "#tani") tani(); else load().then(() => { location.hash === "#sifre" ? sifreAraci() : home(); });
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script></body></html>
